@@ -40,7 +40,7 @@ public class ADAuthenticationFilter extends UsernamePasswordAuthenticationFilter
         if (institution == null) {
             institution = "";
         }
-        return new ADAuthenticationToken(username, password, institution);
+        return new ADAuthenticationToken(username, password, institution, null);
     }
 
     private String obtainInstitution(HttpServletRequest request) {

@@ -53,6 +53,13 @@ public class SecurityConfig {
     @Value("${scope2}")
     private String scope2;
 
+    @Value("${sabia-client-id}")
+    private String sabiaClientId;
+    @Value("${sabia-client-secret}")
+    private String sabiaClientSecret;
+    @Value("${sabia-redirect-uri}")
+    private String sabiaRedirectUri;
+
     @Bean
     @Order(1)
     SecurityFilterChain authorizationServerSecurityFilterChain(HttpSecurity http)
@@ -123,6 +130,16 @@ public class SecurityConfig {
                         .build())
                 .build();
 
-        return new InMemoryRegisteredClientRepository(oidcClient);
+        RegisteredClient sabiaClient = RegisteredClient.withId(UUID.randomUUID().toString())
+                .clientId(sabiaClientId)
+                .clientSecret(sabiaClientSecret)
+                .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC)
+                .authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE)
+                .authorizationGrantType(AuthorizationGrantType.REFRESH_TOKEN)
+                .redirectUri(sabiaRedirectUri)
+                .scope(OidcScopes.OPENID)
+                .build();
+
+        return new InMemoryRegisteredClientRepository(oidcClient, sabiaClient);
     }
 }
