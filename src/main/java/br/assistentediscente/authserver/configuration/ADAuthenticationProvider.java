@@ -40,7 +40,7 @@ public class ADAuthenticationProvider implements AuthenticationProvider {
                     restTemplate.postForEntity(loginADUrl, request, APIResponse.class);
             if (response.getStatusCode().value() == 200) {
                 String institutionName = ((ADAuthenticationToken) authentication).getInstitutionName();
-                return new ADAuthenticationToken(response.getBody().response(), response.getBody().response(), institutionName, List.of());
+                return new ADAuthenticationToken(response.getBody().response(), response.getBody().response(), institutionName, response.getBody().institutionId(), List.of());
             }
             throw new BadCredentialsException("Bad Credentials");
         }catch (Throwable e) {
